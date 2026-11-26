@@ -18,7 +18,7 @@ function setAlerts(alerts) {
 function setVisitorCenters(centers) {
     const centersContainer = document.querySelector("#visitor-centers-list");
     const html = centers.map(visitorCenterTemplate);
-    centersContainer.insertAdjacentHTML("afterbegin", html);
+    centersContainer.insertAdjacentHTML("afterbegin", html.join(""));
 }
 
 function setActivities(activities) {
