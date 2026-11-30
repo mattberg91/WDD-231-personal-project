@@ -68,7 +68,7 @@ function buildPage(data) {
 async function init() {
     const parkData = await getParkData();
     const id = getParam("id");
-    const centerDetails = getParkVisitorCenterDetails(id);
+    const centerDetails = await getParkVisitorCenterDetails(id);
     setHeaderFooter(parkData);
     buildPage(centerDetails);
 }

@@ -12,7 +12,7 @@ export function mediaCardTemplate(info) {
     return `<div class="media-card">
     <a href="${info.link}">
         <img src="${info.image}" alt="${info.name}" class="media-card-img">
-        <h3 class="media-card-title">${info.name}</h3>
+        <h3 class="media-card__title">${info.name}</h3>
     </a>
 
     <p>${info.description}</p>
@@ -24,8 +24,8 @@ export function mediaCardTemplate(info) {
     return mailing;
 }
 
-    function getVoicePhone(phoneNumbers) {
-        const voice = phoneNumbers.find((number) => number.type === "Voice")
+    function getVoicePhone(numbers) {
+        const voice = numbers.find((number) => number.type === "Voice")
     return voice.phoneNumber;
 
 }
@@ -79,10 +79,27 @@ export function listTemplate(data, contentTemplate) {
     const html = data.map(contentTemplate);
     return `<ul>${html.join("")}</ul>`;
     }
+export function iconTemplate(iconId) {
+  return `<svg class="icon" role="presentation" focusable="false">
+            <use
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              xlink:href="/images/sprite.symbol.svg#${iconId}"
+            ></use>
+          </svg>`;
+}
 
+export function vcDetailsTemplate(elementId, summaryText, iconId, content) {
+  return `<details name="vc-details" id="${elementId}">
+          <summary>
+            ${iconTemplate(iconId)}
+            ${summaryText}
+          </summary>
+          ${content}
+        </details>`;
+}
 
 export function vcImageTemplate(data) {
-    return `<li><img src="${data.url}" alt="${data.altText}" ><li>`;
+    return `<li><img src="${data.url}" alt="${data.altText}" ></li>`;
     }
 
 
@@ -91,7 +108,7 @@ export function vcAmenityTemplate(data) {
 }
 
 export function vcTitleTemplate(text) {
-    return `${iconTemplate("ranger-station")}${text}`;
+    return `${iconTemplate("ranger-station")} ${text}`;
 }
 
 export function vcInfoTemplate(data) {
@@ -104,10 +121,10 @@ export function vcInfoTemplate(data) {
 }
 
 
-export function listTemplate(data, contentTemplate) {
-    const html = data.map(contentTemplate);
-    return `<ul>${html.join("")}</ul>`;
-}
+// export function listTemplate(data, contentTemplate) {
+//     const html = data.map(contentTemplate);
+//     return `<ul>${html.join("")}</ul>`;
+// }
 
 function vcAddressTemplate(data) {
     return `<section>
@@ -119,7 +136,7 @@ function vcAddressTemplate(data) {
     </section>`;
 }
 
-export function vcAddressListTemplate(data) {
+export function vcAddressesListTemplate(data) {
     const physical = data.find((address) => address.type === "Physical");
     const mailing = data.find((address) => address.type === "Mailing");
     let html = vcAddressTemplate(physical);
@@ -145,9 +162,9 @@ export function vcAddressListTemplate(data) {
                 </section>`;
     }
 
-export function vcImageTemplate(data) {
-    return `<li><img src="${data.url}" alt="${data.altText}" ><li>`;
-}
+// export function vcImageTemplate(data) {
+//     return `<li><img src="${data.url}" alt="${data.altText}" ><li>`;
+// }
 
 export function activityListTemplate(activities) {
     return activities.map((activity) => `<li>${activity.name} </li>`).join("");
