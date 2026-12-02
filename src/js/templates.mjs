@@ -120,12 +120,6 @@ export function vcInfoTemplate(data) {
             <p>${data.description}</p>`
 }
 
-
-// export function listTemplate(data, contentTemplate) {
-//     const html = data.map(contentTemplate);
-//     return `<ul>${html.join("")}</ul>`;
-// }
-
 function vcAddressTemplate(data) {
     return `<section>
         <h3>${data.type} Address</h3>
@@ -162,9 +156,6 @@ export function vcAddressesListTemplate(data) {
                 </section>`;
     }
 
-// export function vcImageTemplate(data) {
-//     return `<li><img src="${data.url}" alt="${data.altText}" ><li>`;
-// }
 
 export function activityListTemplate(activities) {
     return activities.map((activity) => `<li>${activity.name} </li>`).join("");
